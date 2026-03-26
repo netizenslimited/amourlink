@@ -1,0 +1,33 @@
+modules = ["nodejs-24"]
+
+[[artifacts]]
+id = "artifacts/api-server"
+
+[[artifacts]]
+id = "artifacts/mockup-sandbox"
+
+[deployment]
+router = "application"
+deploymentTarget = "autoscale"
+
+[deployment.postBuild]
+args = ["pnpm", "store", "prune"]
+env = { "CI" = "true" }
+
+[workflows]
+runButton = "Project"
+
+[agent]
+stack = "PNPM_WORKSPACE"
+expertMode = true
+
+[postMerge]
+path = "scripts/post-merge.sh"
+timeoutMs = 20000
+
+[userenv]
+
+[userenv.shared]
+VITE_SUPABASE_URL = "https://dwohqxwnrycxoxkzkdtr.supabase.co"
+VITE_SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImR3b2hxeHducnljeG94a3prZHRyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzIyMDEwMzEsImV4cCI6MjA4Nzc3NzAzMX0.pBz1jCUQYQHo1ohmRqETxhI_aJMuVonmLd1YPoLfNN4"
+VITE_PAYSTACK_PUBLIC_KEY = "pk_live_8766f193a0184197ce54c498a866ed754e33b651"

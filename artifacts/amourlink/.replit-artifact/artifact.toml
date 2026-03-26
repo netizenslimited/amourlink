@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "AmourLink"
+version = "1.0.0"
+id = "artifacts/amourlink"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 20185
+
+[services.development]
+run = "pnpm --filter @workspace/amourlink run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/amourlink", "run", "build" ]
+publicDir = "artifacts/amourlink/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "20185"
+BASE_PATH = "/"
